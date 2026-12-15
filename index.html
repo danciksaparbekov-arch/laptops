@@ -44,10 +44,21 @@
   dt{color:var(--muted)}
   dd{margin:0;font-weight:500;overflow-wrap:anywhere}
 
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-  .chip{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px}
-  .chip.plus{background:var(--good-bg);color:var(--good)}
-  .chip.minus{background:var(--warn-bg);color:var(--warn)}
+  .pm{margin:0 0 16px;display:grid;gap:10px}
+  .pm h3{margin:0 0 4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .pm .plus h3{color:var(--good)} .pm .minus h3{color:var(--warn)}
+  .pm ul{margin:0;padding:0;list-style:none;font-size:14px;display:grid;gap:3px}
+  .pm li{position:relative;padding-left:18px}
+  .pm .plus li::before{content:"+";position:absolute;left:2px;font-weight:800;color:var(--good)}
+  .pm .minus li::before{content:"−";position:absolute;left:2px;font-weight:800;color:var(--warn)}
+
+  .reco{margin-top:28px;background:var(--card);border-radius:var(--radius);padding:24px 26px;
+    box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
+  .reco h2{margin:0 0 14px;font-size:24px;font-weight:800;letter-spacing:-.01em}
+  .reco p{margin:0 0 12px;max-width:78ch}
+  .reco p:last-child{margin-bottom:0}
+  .reco b{font-weight:700}
+  .reco .main{padding:14px 16px;border-radius:14px;background:#eef1fd}
 
   .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;
     padding-top:16px;border-top:1px solid var(--line)}
@@ -72,6 +83,18 @@
 
   <main class="grid" id="grid"></main>
 
+  <section class="reco">
+    <h2>Рекомендация</h2>
+    <p class="main"><b>Если сенсорный экран не важен — Asus VivoBook 15 X1502VA (66 817 сом).</b>
+      Это самый дешёвый вариант и при этом с самым мощным процессором из пяти; Windows уже установлен, есть шторка на камеру.
+      Минус — от батареи проработает меньше экономичных моделей, поэтому он лучше подходит для работы в основном у розетки.</p>
+    <p><b>Если нужен сенсорный экран — Lenovo IdeaPad 1 15IRU7 (67 943 сом).</b>
+      Дороже всего на 1 126 сом; процессор слабее, чем у X1502VA, но для офисной работы его достаточно.
+      Сенсорный экран указан в описании магазина — при покупке проверим на образце.</p>
+    <p><b>Если важны вход по отпечатку и подсветка клавиатуры — Asus Vivobook 15 F1504MA (82 183 сом)</b>,
+      но он дороже рекомендуемого варианта примерно на 15 тыс. сом.</p>
+  </section>
+
   <footer>
     Фото — с сайтов производителей и магазинов. Цена и наличие могут измениться — уточняйте по ссылке «В магазин».
   </footer>
@@ -85,35 +108,35 @@
       store: "enter.kg", url: "https://enter.kg/computers/noutbuki_bishkek/7181594ee663bb2612bbb04c7695c292-detail",
       img: "img/asus-x1504vap.webp",
       specs: { "Процессор": "Intel Core 3 100U, до 4,7 ГГц", "Память": "16 ГБ DDR5", "Диск": "SSD 512 ГБ", "Экран": "15,6″ Full HD", "Система": "Windows 11 Home" },
-      plus: ["Wi‑Fi 6"], minus: []
+      plus: ["Wi‑Fi 6", "Быстрая память DDR5"], minus: ["Самый слабый процессор из пяти (6 ядер)", "Дороже X1502VA, хотя процессор слабее"]
     },
     {
       brand: "Asus", name: "VivoBook 15 X1502VA", price: 66817,
       store: "enter.kg", url: "https://enter.kg/computers/noutbuki_bishkek/8af31fcd8d72295a62ff9615253b34fd-detail",
       img: "img/asus-x1502va.webp",
       specs: { "Процессор": "Intel Core i5‑13420H, 8 ядер, до 4,6 ГГц", "Память": "16 ГБ DDR4", "Диск": "SSD 512 ГБ", "Экран": "15,6″ Full HD IPS", "Система": "Windows 11 Home" },
-      plus: ["Шторка камеры", "Быстрая зарядка"], minus: []
+      plus: ["Самый мощный процессор из пяти", "Самый дешёвый", "Шторка на камеру, быстрая зарядка"], minus: ["Мощный процессор быстрее разряжает батарею", "Под нагрузкой шумнее остальных", "Модель 2023 года"]
     },
     {
       brand: "Asus", name: "Vivobook 15 F1504MA", price: 82183,
       store: "enter.kg", url: "https://enter.kg/computers/noutbuki_bishkek/6c5a8cc350d69830e2ec3608954915c0-detail",
       img: "img/asus-f1504ma.webp",
       specs: { "Процессор": "Intel Core 5 320, до 4,6 ГГц", "Память": "16 ГБ DDR5", "Диск": "SSD 512 ГБ", "Экран": "15,6″ Full HD", "Система": "Windows 11" },
-      plus: ["Сканер отпечатка", "Подсветка клавиатуры"], minus: []
+      plus: ["Вход по отпечатку пальца", "Подсветка клавиатуры", "Самая новая модель (процессор 2026 года)"], minus: ["Самый дорогой: +15 366 сом к самому дешёвому", "Процессор экономичный, не самый быстрый (6 ядер)"]
     },
     {
       brand: "Lenovo", name: "IdeaPad 1 15IRU7", price: 67943,
       store: "enter.kg", url: "https://enter.kg/computers/noutbuki_bishkek/963b70876aaab08cc882b8c5a5a21093-detail",
       img: "img/lenovo-ideapad1.webp",
       specs: { "Процессор": "Intel Core i5‑1335U, 10 ядер, до 4,6 ГГц", "Память": "16 ГБ", "Диск": "SSD 512 ГБ", "Экран": "15,6″ Full HD IPS", "Система": "без Windows — установим сами" },
-      plus: ["Сенсорный экран"], minus: []
+      plus: ["Сенсорный экран", "Яркость экрана 300 нит"], minus: ["Нет подсветки клавиатуры", "Память 16 ГБ — максимум, добавить нельзя", "Модель 2023 года"]
     },
     {
       brand: "HP", name: "OmniBook 3 16", price: 71940,
       store: "ultra.kg", url: "https://ultra.kg/catalog/noutbuki-i-pk_1/noutbuki_1/noutbuk-hp-omnibook-3-16-intel-core-5-120u-up-to-5-0ghz-16gb-ddr4-512gb-ssd-m2-nvme-16-2k-wuxga-1920.html",
       img: "img/hp-omnibook3.webp",
       specs: { "Процессор": "Intel Core 5 120U, до 5,0 ГГц", "Память": "16 ГБ DDR4", "Диск": "SSD 512 ГБ", "Экран": "16″ 1920×1200 IPS", "Система": "Windows 11" },
-      plus: ["Экран 16″"], minus: ["Без блока питания (USB‑C)"]
+      plus: ["Самый большой экран: 16″, формат 16:10", "Процессор до 5,0 ГГц, 10 ядер"], minus: ["В комплекте нет блока питания — докупать отдельно", "Крупнее остальных, менее удобен в поездках"]
     }
   ];
 
@@ -148,12 +171,17 @@
     for (const [k, v] of Object.entries(l.specs)) dl.append(el("dt", null, k), el("dd", null, v));
     b.append(dl);
 
-    if (l.plus.length || l.minus.length) {
-      const ch = el("div", "chips");
-      l.plus.forEach(t => ch.append(el("span", "chip plus", t)));
-      l.minus.forEach(t => ch.append(el("span", "chip minus", t)));
-      b.append(ch);
+    // Плюсы и минусы — два подписанных списка
+    const pm = el("div", "pm");
+    for (const [cls, title, items] of [["plus", "Плюсы", l.plus], ["minus", "Минусы", l.minus]]) {
+      if (!items.length) continue;
+      const box = el("div", cls);
+      const ul = el("ul");
+      items.forEach(t => ul.append(el("li", null, t)));
+      box.append(el("h3", null, title), ul);
+      pm.append(box);
     }
+    b.append(pm);
 
     const f = el("div", "foot");
     const p = el("div", "price", fmt(l.price));
