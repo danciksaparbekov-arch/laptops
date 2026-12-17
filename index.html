@@ -34,6 +34,10 @@
   .tag{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;letter-spacing:.02em;
     padding:5px 10px;border-radius:999px;background:var(--ink);color:#fff}
   .store{font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0}
+  .views{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .views button{font:600 12px/1 Manrope,system-ui,sans-serif;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  .views button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .views button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
   .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
   .brand{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
@@ -110,6 +114,7 @@
       brand: "HP", name: "OmniBook 5 14 (14-mh0275TU)", krw: 1399000,
       store: "HP Korea", url: "https://www.hp.com/kr-ko/shop/laptops-tablets/personal-laptops/hp-omnibook-5-laptopai-14-mh0275tu-em3s0pa-1.html",
       img: "img/hp-omnibook5-14.webp",
+      gallery: [["Спереди", "img/hp-omnibook5-14.webp"], ["Крышка", "img/hp-omnibook5-14-lid.webp"], ["Рядом с другими цветами", "img/hp-omnibook5-14-colors.webp"]],
       specs: { "Цвет": "серо‑синий (Starlit Blue)", "Год модели": "2026", "Процессор": "Intel Core 5 320, 6 ядер, до 4,6 ГГц", "Память": "16 ГБ LPDDR5", "Макс. память": "16 ГБ — уже максимум", "Диск": "SSD 512 ГБ", "Экран": "14″ 1920×1200 OLED, 300 нит", "Вес": "1,17 кг", "Клавиатура": "с подсветкой, корейская раскладка" },
       plus: ["Единственный синий вариант", "Лёгкий — 1,17 кг", "OLED‑экран", "Новая модель, официальный магазин HP, в наличии", "С купоном ho200kpub — около 1 199 000 ₩"],
       minus: ["Экран 14″", "Нет обычного USB‑A — нужен переходник", "Память нельзя расширить"]
@@ -170,7 +175,24 @@
     img.src = l.img; img.alt = `${l.brand} ${l.name}`; img.decoding = "async";
     ph.append(img);
     if (l.price === minPrice) ph.append(el("span", "tag", "Дешевле всех"));
+    // Несколько фото: кнопки под картинкой переключают вид
+    let views = null;
+    if (l.gallery) {
+      const v = views = el("div", "views");
+      const btns = l.gallery.map(([label, src], i) => {
+        const btn = el("button", null, label);
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+        btn.addEventListener("click", () => {
+          img.src = src; img.alt = `${l.brand} ${l.name} — ${label.toLowerCase()}`;
+          btns.forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+        });
+        return btn;
+      });
+      v.append(...btns);
+    }
     c.append(ph);
+    if (views) c.append(views);
 
     const b = el("div", "body");
     const br = el("div", "brand", l.brand + " · ");
