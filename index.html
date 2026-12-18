@@ -1,313 +1,234 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ноутбуки — варианты в Бишкеке</title>
-  <style>
-    :root {
-      --bg: #f6f8fa;
-      --card: #ffffff;
-      --text: #1f2328;
-      --muted: #59636e;
-      --border: #d1d9e0;
-      --accent: #0969da;
-      --accent-soft: #ddf4ff;
-      --tag-blue: #0550ae;
-      --tag-blue-bg: #dbeafe;
-      --tag-dark: #24292f;
-      --tag-dark-bg: #eaeef2;
-      --ok: #1a7f37;
-      --ok-bg: #dafbe1;
-      --warn: #9a6700;
-      --warn-bg: #fff8c5;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ноутбуки — 7 вариантов</title>
+<meta name="description" content="Семь ноутбуков из магазинов Бишкека: фото, характеристики, цены.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f1ec; --card:#fff; --ink:#1c1d21; --muted:#6b6d75; --line:#e7e4dd;
+    --accent:#2f4fd8; --good:#1d7a4f; --good-bg:#e6f4ec; --warn:#9a5b00; --warn-bg:#fdf1dc;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:40px 20px 56px}
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0d1117;
-        --card: #161b22;
-        --text: #e6edf3;
-        --muted: #9198a1;
-        --border: #30363d;
-        --accent: #58a6ff;
-        --accent-soft: #1f6feb26;
-        --tag-blue: #79c0ff;
-        --tag-blue-bg: #1f6feb33;
-        --tag-dark: #c9d1d9;
-        --tag-dark-bg: #30363d;
-        --ok: #3fb950;
-        --ok-bg: #2ea04326;
-        --warn: #d29922;
-        --warn-bg: #bb800926;
-      }
-    }
+  header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:28px}
+  h1{margin:0;font-size:clamp(28px,4.5vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:800}
 
-    * {
-      box-sizing: border-box;
-    }
 
-    body {
-      margin: 0;
-      padding: 24px 16px 48px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-    }
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px}
+  .card{min-width:0}
 
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
+  .card{background:var(--card);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
 
-    header {
-      margin-bottom: 24px;
-    }
+  .photo{position:relative;background:#fff;aspect-ratio:4/3;border-bottom:1px solid var(--line)}
+  .photo img{width:100%;height:100%;object-fit:contain;display:block}
+  .tag{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;letter-spacing:.02em;
+    padding:5px 10px;border-radius:999px;background:var(--ink);color:#fff}
+  .store{font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0}
+  .views{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .views button{font:600 12px/1 Manrope,system-ui,sans-serif;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  .views button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .views button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-    h1 {
-      margin: 0 0 8px;
-      font-size: 1.9rem;
-      letter-spacing: -0.02em;
-    }
+  .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .brand{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+  .name{margin:4px 0 14px;font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
 
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
+  dl{margin:0 0 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+  dt{color:var(--muted)}
+  dd{margin:0;font-weight:500;overflow-wrap:anywhere}
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-      margin-bottom: 28px;
-    }
+  .pm{margin:0 0 16px;display:grid;gap:10px}
+  .pm h3{margin:0 0 4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .pm .plus h3{color:var(--good)} .pm .minus h3{color:var(--warn)}
+  .pm ul{margin:0;padding:0;list-style:none;font-size:14px;display:grid;gap:3px}
+  .pm li{position:relative;padding-left:18px}
+  .pm .plus li::before{content:"+";position:absolute;left:2px;font-weight:800;color:var(--good)}
+  .pm .minus li::before{content:"−";position:absolute;left:2px;font-weight:800;color:var(--warn)}
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+  .reco{margin-top:28px;background:var(--card);border-radius:var(--radius);padding:24px 26px;
+    box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
+  .reco h2{margin:0 0 14px;font-size:24px;font-weight:800;letter-spacing:-.01em}
+  .reco p{margin:0 0 12px;max-width:78ch}
+  .reco p:last-child{margin-bottom:0}
+  .reco b{font-weight:700}
+  .reco .main{padding:14px 16px;border-radius:14px;background:#eef1fd}
 
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
+  .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding-top:16px;border-top:1px solid var(--line)}
+  .price{font-size:28px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .price small{font-size:16px;font-weight:600;color:var(--muted);margin-left:4px}
+  .btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:700;
+    color:var(--accent);padding:10px 14px;border-radius:12px;background:#eef1fd;white-space:nowrap}
+  .btn:hover{background:#e2e7fc}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-    .card h2 {
-      margin: 0;
-      font-size: 1.15rem;
-      line-height: 1.3;
-    }
-
-    .price {
-      font-weight: 700;
-      font-size: 1.05rem;
-      white-space: nowrap;
-      color: var(--accent);
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .badge {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .badge-blue {
-      color: var(--tag-blue);
-      background: var(--tag-blue-bg);
-    }
-
-    .badge-dark {
-      color: var(--tag-dark);
-      background: var(--tag-dark-bg);
-    }
-
-    .badge-ok {
-      color: var(--ok);
-      background: var(--ok-bg);
-    }
-
-    .badge-warn {
-      color: var(--warn);
-      background: var(--warn-bg);
-    }
-
-    .specs {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--text);
-      font-size: 0.94rem;
-    }
-
-    .specs li + li {
-      margin-top: 4px;
-    }
-
-    .store {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .notes {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-    }
-
-    .notes h2 {
-      margin: 0 0 10px;
-      font-size: 1.1rem;
-    }
-
-    .notes ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 0.94rem;
-    }
-
-    .notes li + li {
-      margin-top: 6px;
-    }
-
-    footer {
-      margin-top: 20px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-  </style>
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Ноутбуки: 4 варианта в Бишкеке</h1>
-      <p class="subtitle">Актуальная подборка только из локальных магазинов (Enter.kg и Login.kg)</p>
-    </header>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Ноутбуки: 7 вариантов</h1>
+    </div>
+  </header>
 
-    <section class="grid">
-      <article class="card">
-        <div class="card-top">
-          <h2>Asus VivoBook 15 X1502VA</h2>
-          <span class="price">66 817 сом</span>
-        </div>
-        <div class="badges">
-          <span class="badge badge-blue">Тёмно-синий</span>
-          <span class="badge badge-warn">Уточнить наличие</span>
-        </div>
-        <ul class="specs">
-          <li>Экран 15,6″</li>
-          <li>Процессор Intel Core i5-13420H</li>
-          <li>16 ГБ оперативной памяти</li>
-          <li>Вес около 1,6–1,7 кг</li>
-          <li>Клавиатура: английская + русские буквы</li>
-        </ul>
-        <div class="store">
-          Магазин: <strong>Enter.kg</strong> · тел. <a href="tel:+996312611300">0 312 611 300</a>
-        </div>
-      </article>
+  <main class="grid" id="grid"></main>
 
-      <article class="card">
-        <div class="card-top">
-          <h2>Lenovo IdeaPad 1</h2>
-          <span class="price">Enter.kg</span>
-        </div>
-        <div class="badges">
-          <span class="badge badge-blue">Если важнее вес</span>
-          <span class="badge badge-warn">Уточнить наличие</span>
-        </div>
-        <ul class="specs">
-          <li>Вес около 1,6 кг</li>
-          <li>Сенсорный экран</li>
-          <li>Клавиатура: английская + русские буквы</li>
-        </ul>
-        <div class="store">
-          Магазин: <strong>Enter.kg</strong> · тел. <a href="tel:+996312611300">0 312 611 300</a>
-        </div>
-      </article>
+  <section class="reco">
+    <h2>Рекомендация</h2>
+    <p class="main"><b>Если купить в Бишкеке — Asus VivoBook 15 X1502VA (66 817 сом, Enter.kg).</b>
+      Настоящий тёмно‑синий корпус, экран 15,6″, процессор i5‑13420H, 16 ГБ памяти. Если важнее вес — Lenovo IdeaPad 1 (1,6 кг, сенсорный экран).
+      Бишкекские варианты весят 1,6–1,7 кг, клавиатура у них английская с русскими буквами. Наличие Enter.kg на сайте не показывает — нужно уточнить по телефону 0 312 611 300.</p>
+    <p><b>Если подходит чёрный — Dell Pro 15 Essential (72 900 сом, Login.kg, есть в наличии).</b>
+      Единственный в Бишкеке с чисто английской клавиатурой, с подсветкой, процессор i7, 16 ГБ памяти, 1,6 кг. Цвет по фото чёрный — уточнить в магазине.
+      Дешевле — Dell 15 в цвете Carbon Black (68 873 сом, Enter.kg): подсветка, сканер отпечатка, экран 120 Гц, но клавиатура с русскими буквами и наличие нужно уточнить.</p>
+    <p>Серебристые модели не рассматривали. Лёгких чёрных HP в заводской комплектации в Бишкеке нет: чёрные только игровые, тяжелее 2 кг. Из чёрных в Бишкеке есть Dell и MSI.
+      Синих HP в Бишкеке сейчас нет: OmniBook 3 16 Blue в login.kg закончился (18.12.2026), остальные OmniBook — серебристые.</p>
+    <p>Цены в Бишкеке — с сайтов Enter.kg и Login.kg на 18.12.2026.</p>
+  </section>
 
-      <article class="card">
-        <div class="card-top">
-          <h2>Dell Pro 15 Essential</h2>
-          <span class="price">72 900 сом</span>
-        </div>
-        <div class="badges">
-          <span class="badge badge-dark">Чёрный (по фото)</span>
-          <span class="badge badge-ok">В наличии</span>
-        </div>
-        <ul class="specs">
-          <li>Процессор Intel Core i7</li>
-          <li>16 ГБ оперативной памяти</li>
-          <li>Вес около 1,6 кг</li>
-          <li>Чисто английская клавиатура с подсветкой</li>
-          <li>Точный цвет корпуса лучше уточнить в магазине</li>
-        </ul>
-        <div class="store">
-          Магазин: <strong>Login.kg</strong> · есть в наличии
-        </div>
-      </article>
+</div>
 
-      <article class="card">
-        <div class="card-top">
-          <h2>Dell 15 (Carbon Black)</h2>
-          <span class="price">68 873 сом</span>
-        </div>
-        <div class="badges">
-          <span class="badge badge-dark">Carbon Black</span>
-          <span class="badge badge-warn">Уточнить наличие</span>
-        </div>
-        <ul class="specs">
-          <li>Экран 120 Гц</li>
-          <li>Подсветка клавиатуры</li>
-          <li>Сканер отпечатка пальца</li>
-          <li>Клавиатура: английская + русские буквы</li>
-        </ul>
-        <div class="store">
-          Магазин: <strong>Enter.kg</strong> · тел. <a href="tel:+996312611300">0 312 611 300</a>
-        </div>
-      </article>
-    </section>
+<script>
+  const laptops = [
+    {
+      brand: "Dell", name: "15 DC15250", price: 68873,
+      store: "Enter.kg, Бишкек", url: "https://enter.kg/computers/noutbuki_bishkek/78145d7ddfc9973097e8baeb4c7ec3d4-detail",
+      img: "img/dell-15-dc15250.webp",
+      specs: { "Цвет": "чёрный (Carbon Black)", "Год модели": "2025", "Процессор": "Intel Core i5‑1334U, 10 ядер, до 4,6 ГГц", "Память": "16 ГБ DDR5", "Макс. память": "не указано — уточнить", "Диск": "SSD 512 ГБ", "Экран": "15,6″ Full HD IPS, 120 Гц", "Вес": "1,6 кг", "Клавиатура": "английская с русскими буквами; с подсветкой" },
+      plus: ["Чёрный цвет", "Подсветка клавиатуры", "Сканер отпечатка пальца", "Плавный экран 120 Гц"],
+      minus: ["Наличие уточнить в магазине", "Весит 1,6 кг"]
+    },
+    {
+      brand: "MSI", name: "Modern 15", price: 72697,
+      store: "Enter.kg, Бишкек", url: "https://enter.kg/computers/noutbuki_bishkek/7e51f3e5a41c607a1aea8f23971d35e4-detail",
+      img: "img/msi-modern15.webp",
+      specs: { "Цвет": "чёрный", "Год модели": "2024", "Процессор": "Intel Core 7 150U, 10 ядер, до 5,4 ГГц", "Память": "16 ГБ", "Макс. память": "не указано — уточнить", "Диск": "SSD 512 ГБ", "Экран": "15,6″ Full HD IPS", "Вес": "1,7 кг", "Клавиатура": "английская с русскими буквами; подсветка не указана" },
+      plus: ["Чёрный цвет", "Мощный новый процессор Core 7"],
+      minus: ["Наличие уточнить в магазине", "Весит 1,7 кг", "На фото магазина корпус выглядит тёмно‑серым"]
+    },
+    {
+      brand: "Dell", name: "Pro 15 Essential (PV15250)", price: 72900,
+      store: "Login.kg, Бишкек", url: "https://login.kg/noutbuk-dell-pro-15-essential-pv15250-15-6-fhd-intel-core-i7-1355u-intel-graphics-16gb-512gb-ssd-dos-us-eng-backlit-kb-b",
+      img: "img/dell-pro15-essential.webp",
+      specs: { "Цвет": "чёрный (по фото магазина)", "Год модели": "2025", "Процессор": "Intel Core i7‑1355U, 10 ядер, до 5,0 ГГц", "Память": "16 ГБ", "Макс. память": "не указано — уточнить", "Диск": "SSD 512 ГБ", "Экран": "15,6″ Full HD", "Вес": "1,6 кг", "Клавиатура": "чисто английская (US); с подсветкой" },
+      plus: ["Есть в наличии", "Чисто английская клавиатура", "Мощный процессор i7", "Подсветка клавиатуры"],
+      minus: ["Цвет уточнить в магазине — на фото чёрный", "Весит 1,6 кг", "Деловая серия — внешне простой"]
+    },
+    {
+      brand: "Asus", name: "VivoBook 15 X1502VA-BQ903W", price: 66817,
+      store: "Enter.kg, Бишкек", url: "https://enter.kg/computers/noutbuki_bishkek/8af31fcd8d72295a62ff9615253b34fd-detail",
+      img: "img/asus-x1502va.webp",
+      specs: { "Цвет": "тёмно‑синий (Quiet Blue)", "Год модели": "2023", "Процессор": "Intel Core i5‑13420H, 8 ядер, до 4,6 ГГц", "Память": "16 ГБ DDR4", "Макс. память": "не указано — уточнить", "Диск": "SSD 512 ГБ", "Экран": "15,6″ Full HD IPS", "Вес": "1,7 кг", "Клавиатура": "английская с русскими буквами; подсветка не указана" },
+      plus: ["Настоящий тёмно‑синий цвет", "Мощный процессор (серия H)", "Самый дешёвый"],
+      minus: ["Наличие уточнить в магазине", "Весит 1,7 кг"]
+    },
+    {
+      brand: "Lenovo", name: "IdeaPad 1 15IRU7", price: 67845,
+      store: "Enter.kg, Бишкек", url: "https://enter.kg/computers/noutbuki_bishkek/963b70876aaab08cc882b8c5a5a21093-detail",
+      img: "img/lenovo-ideapad1-15.webp",
+      specs: { "Цвет": "тёмно‑синий (Abyss Blue)", "Год модели": "2022", "Процессор": "Intel Core i5‑1335U, 10 ядер, до 4,6 ГГц", "Память": "16 ГБ", "Макс. память": "не указано — уточнить", "Диск": "SSD 512 ГБ", "Экран": "15,6″ Full HD IPS, сенсорный, 300 нит", "Вес": "1,6 кг", "Клавиатура": "английская с русскими буквами; подсветка не указана" },
+      plus: ["Настоящий тёмно‑синий цвет", "Сенсорный экран", "Легче синих Asus"],
+      minus: ["Наличие уточнить в магазине", "Весит 1,6 кг"]
+    },
+    {
+      brand: "Asus", name: "VivoBook 15 X1504VAP", price: 68726,
+      store: "Enter.kg, Бишкек", url: "https://enter.kg/computers/noutbuki_bishkek/7181594ee663bb2612bbb04c7695c292-detail",
+      img: "img/asus-x1504.webp",
+      specs: { "Цвет": "тёмно‑синий", "Год модели": "2024", "Процессор": "Intel Core 3 100U, 6 ядер, до 4,7 ГГц", "Память": "16 ГБ DDR5", "Макс. память": "не указано — уточнить", "Диск": "SSD 512 ГБ", "Экран": "15,6″ Full HD", "Вес": "1,7 кг", "Клавиатура": "английская с русскими буквами; подсветка не указана" },
+      plus: ["Настоящий тёмно‑синий цвет", "Память DDR5"],
+      minus: ["Наличие уточнить в магазине", "Слабый процессор (Core 3)", "Весит 1,7 кг"]
+    },
+    {
+      brand: "Asus", name: "Vivobook 15 F1504MA", price: 82183,
+      store: "Enter.kg, Бишкек", url: "https://enter.kg/computers/noutbuki_bishkek/6c5a8cc350d69830e2ec3608954915c0-detail",
+      img: "img/asus-x1504.webp",
+      specs: { "Цвет": "тёмно‑синий", "Год модели": "2026", "Процессор": "Intel Core 5 320, 6 ядер, до 4,6 ГГц", "Память": "16 ГБ DDR5", "Макс. память": "не указано — уточнить", "Диск": "SSD 512 ГБ", "Экран": "15,6″ Full HD", "Вес": "1,7 кг", "Клавиатура": "английская с русскими буквами; подсветка не указана" },
+      plus: ["Настоящий тёмно‑синий цвет", "Новый процессор 2026 года"],
+      minus: ["Наличие уточнить в магазине", "Дороже остальных бишкекских", "Весит 1,7 кг", "Своего фото у магазина нет — здесь фото этой серии"]
+    }
+  ];
 
-    <section class="notes">
-      <h2>Примечания</h2>
-      <ul>
-        <li>Серебристые модели не рассматривались.</li>
-        <li>Из чёрных ноутбуков в Бишкеке встречаются в основном <strong>Dell</strong> и <strong>MSI</strong> (лёгкие чёрные игровые модели обычно тяжелее 2 кг).</li>
-        <li>Синих <strong>HP</strong> сейчас нет в наличии: <em>OmniBook 3 16 Blue</em> на Login.kg закончился (18.12.2026), остальные OmniBook — серебристые.</li>
-        <li>Наличие на сайте <strong>Enter.kg</strong> не отображается — уточняйте по телефону <strong>0 312 611 300</strong>.</li>
-      </ul>
-    </section>
+  const grid = document.getElementById("grid");
+  const fmt = n => n.toLocaleString("ru-RU");
+  const minPrice = Math.min(...laptops.map(l => l.price));
 
-    <footer>
-      Цены и данные по Бишкеку (Enter.kg, Login.kg) актуальны на 18.12.2026.
-    </footer>
-  </div>
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function card(l) {
+    const c = el("article", "card");
+
+    const ph = el("div", "photo");
+    const img = el("img");
+    img.src = l.img; img.alt = `${l.brand} ${l.name}`; img.decoding = "async";
+    ph.append(img);
+    if (l.price === minPrice) ph.append(el("span", "tag", "Дешевле всех"));
+    let views = null;
+    if (l.gallery) {
+      const v = views = el("div", "views");
+      const btns = l.gallery.map(([label, src], i) => {
+        const btn = el("button", null, label);
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+        btn.addEventListener("click", () => {
+          img.src = src; img.alt = `${l.brand} ${l.name} — ${label.toLowerCase()}`;
+          btns.forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+        });
+        return btn;
+      });
+      v.append(...btns);
+    }
+    c.append(ph);
+    if (views) c.append(views);
+
+    const b = el("div", "body");
+    const br = el("div", "brand", l.brand + " · ");
+    br.append(el("span", "store", l.store));
+    b.append(br, el("h2", "name", l.name));
+
+    const dl = el("dl");
+    for (const [k, v] of Object.entries(l.specs)) dl.append(el("dt", null, k), el("dd", null, v));
+    b.append(dl);
+
+    const pm = el("div", "pm");
+    for (const [cls, title, items] of [["plus", "Плюсы", l.plus], ["minus", "Минусы", l.minus]]) {
+      if (!items.length) continue;
+      const box = el("div", cls);
+      const ul = el("ul");
+      items.forEach(t => ul.append(el("li", null, t)));
+      box.append(el("h3", null, title), ul);
+      pm.append(box);
+    }
+    b.append(pm);
+
+    const f = el("div", "foot");
+    const p = el("div", "price", fmt(l.price));
+    p.append(el("small", null, "сом"));
+    const a = el("a", "btn", "В магазин →");
+    a.href = l.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    f.append(p, a);
+    b.append(f);
+
+    c.append(b);
+    return c;
+  }
+
+  grid.replaceChildren(...[...laptops].sort((x, y) => x.price - y.price).map(card));
+</script>
 </body>
 </html>
