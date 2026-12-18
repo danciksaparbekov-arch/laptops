@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ноутбуки — 7 вариантов</title>
-<meta name="description" content="Семь ноутбуков из магазинов Бишкека: фото, характеристики, цены.">
+<title>Ноутбуки — 9 вариантов</title>
+<meta name="description" content="Девять ноутбуков из магазинов Бишкека: фото, характеристики, цены.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,7 +21,6 @@
 
   header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:28px}
   h1{margin:0;font-size:clamp(28px,4.5vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:800}
-
 
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px}
   .card{min-width:0}
@@ -71,14 +70,13 @@
     color:var(--accent);padding:10px 14px;border-radius:12px;background:#eef1fd;white-space:nowrap}
   .btn:hover{background:#e2e7fc}
   .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1>Ноутбуки: 7 вариантов</h1>
+      <h1>Ноутбуки: 9 вариантов</h1>
     </div>
   </header>
 
@@ -88,19 +86,31 @@
     <h2>Рекомендация</h2>
     <p class="main"><b>Если купить в Бишкеке — Asus VivoBook 15 X1502VA (66 817 сом, Enter.kg).</b>
       Настоящий тёмно‑синий корпус, экран 15,6″, процессор i5‑13420H, 16 ГБ памяти. Если важнее вес — Lenovo IdeaPad 1 (1,6 кг, сенсорный экран).
-      Бишкекские варианты весят 1,6–1,7 кг, клавиатура у них английская с русскими буквами. Наличие Enter.kg на сайте не показывает — нужно уточнить по телефону 0 312 611 300.</p>
+      Наличие Enter.kg на сайте не показывает — нужно уточнить по телефону 0 312 611 300.</p>
+    <p><b>Если нужен мощный трансформер — HP OmniBook X Flip Copilot+PC (98 042 сом, Enter.kg).</b>
+      Флагманский чип Intel Core Ultra 7 256V, графика Arc 140V, 1 ТБ SSD, сенсорный 16″ 2K-экран (1920×1200) и лицензия Windows 11 Home, клавиатура с подсветкой ENG‑RUS. Минус — высокая цена.</p>
     <p><b>Если подходит чёрный — Dell Pro 15 Essential (72 900 сом, Login.kg, есть в наличии).</b>
       Единственный в Бишкеке с чисто английской клавиатурой, с подсветкой, процессор i7, 16 ГБ памяти, 1,6 кг. Цвет по фото чёрный — уточнить в магазине.
       Дешевле — Dell 15 в цвете Carbon Black (68 873 сом, Enter.kg): подсветка, сканер отпечатка, экран 120 Гц, но клавиатура с русскими буквами и наличие нужно уточнить.</p>
+    <p><b>Самый бюджетный вариант — Lenovo IdeaPad S340-15IIL (61 232 сом, Intermedia.kg).</b>
+      Тёмно‑синий (Abyss Blue), IPS-экран 15,6″, подсветка клавиатуры и связка SSD 256 ГБ + 1 ТБ HDD. Но процессор старый (i3-1005G1) и всего 12 ГБ памяти.</p>
     <p>Серебристые модели не рассматривали. Лёгких чёрных HP в заводской комплектации в Бишкеке нет: чёрные только игровые, тяжелее 2 кг. Из чёрных в Бишкеке есть Dell и MSI.
       Синих HP в Бишкеке сейчас нет: OmniBook 3 16 Blue в login.kg закончился (18.12.2026), остальные OmniBook — серебристые.</p>
-    <p>Цены в Бишкеке — с сайтов Enter.kg и Login.kg на 18.12.2026.</p>
+    <p>Цены в Бишкеке — с сайтов Enter.kg, Login.kg и Intermedia.kg на 18.12.2026.</p>
   </section>
 
 </div>
 
 <script>
   const laptops = [
+    {
+      brand: "Lenovo", name: "IdeaPad S340-15IIL", price: 61232,
+      store: "Intermedia.kg, Бишкек", url: "https://intermedia.kg/catalog/noutbuki_i_aksessuary/noutbuki_i_ultrabuki/lenovo_ideapad_s340_15iil_abyss_blue_intel_core_i3_1005g1_12gb_1tb_hdd_256gb_m_2_nvme_pcie_intel_hd_graphics_620_15_6_ips_full_hd_wifi_bt_cam_dos_backlight_keybo.html",
+      img: "img/lenovo-s340-15iil.webp",
+      specs: { "Цвет": "тёмно‑синий (Abyss Blue)", "Процессор": "Intel Core i3‑1005G1", "Память": "12 ГБ", "Диск": "SSD 256 ГБ NVMe + HDD 1 ТБ", "Экран": "15,6″ Full HD IPS", "ОС": "DOS", "Клавиатура": "с подсветкой" },
+      plus: ["Самый дешёвый", "Настоящий тёмно‑синий цвет", "Большой объём дисков (SSD + HDD)", "Подсветка клавиатуры"],
+      minus: ["Устаревший процессор (i3-1005G1)", "12 ГБ памяти вместо 16 ГБ", "Нет Windows в комплекте"]
+    },
     {
       brand: "Dell", name: "15 DC15250", price: 68873,
       store: "Enter.kg, Бишкек", url: "https://enter.kg/computers/noutbuki_bishkek/78145d7ddfc9973097e8baeb4c7ec3d4-detail",
@@ -130,7 +140,7 @@
       store: "Enter.kg, Бишкек", url: "https://enter.kg/computers/noutbuki_bishkek/8af31fcd8d72295a62ff9615253b34fd-detail",
       img: "img/asus-x1502va.webp",
       specs: { "Цвет": "тёмно‑синий (Quiet Blue)", "Год модели": "2023", "Процессор": "Intel Core i5‑13420H, 8 ядер, до 4,6 ГГц", "Память": "16 ГБ DDR4", "Макс. память": "не указано — уточнить", "Диск": "SSD 512 ГБ", "Экран": "15,6″ Full HD IPS", "Вес": "1,7 кг", "Клавиатура": "английская с русскими буквами; подсветка не указана" },
-      plus: ["Настоящий тёмно‑синий цвет", "Мощный процессор (серия H)", "Самый дешёвый"],
+      plus: ["Настоящий тёмно‑синий цвет", "Мощный процессор (серия H)", "Отличная цена за серию H"],
       minus: ["Наличие уточнить в магазине", "Весит 1,7 кг"]
     },
     {
@@ -155,7 +165,16 @@
       img: "img/asus-x1504.webp",
       specs: { "Цвет": "тёмно‑синий", "Год модели": "2026", "Процессор": "Intel Core 5 320, 6 ядер, до 4,6 ГГц", "Память": "16 ГБ DDR5", "Макс. память": "не указано — уточнить", "Диск": "SSD 512 ГБ", "Экран": "15,6″ Full HD", "Вес": "1,7 кг", "Клавиатура": "английская с русскими буквами; подсветка не указана" },
       plus: ["Настоящий тёмно‑синий цвет", "Новый процессор 2026 года"],
-      minus: ["Наличие уточнить в магазине", "Дороже остальных бишкекских", "Весит 1,7 кг", "Своего фото у магазина нет — здесь фото этой серии"]
+      minus: ["Наличие уточнить в магазине", "Дороже остальных Asus/Lenovo", "Весит 1,7 кг", "Своего фото у магазина нет — здесь фото этой серии"]
+    },
+    {
+      brand: "HP", name: "OmniBook X Flip Copilot+PC (B5UH1UA#ABA)", price: 98042,
+      store: "Enter.kg, Бишкек", url: "https://enter.kg/computers/ultrabuki_bishkek/6bef9715ea1fb65372364594303bd339-detail",
+      img: "img/hp-omnibook-x-flip.jpg",
+      gallery: [["Спереди", "img/hp-omnibook-x-flip.jpg"], ["В режиме планшета", "img/hp-omnibook-x-flip-tent.jpg"]],
+      specs: { "Цвет": "графит", "Процессор": "Intel Core Ultra 7‑256V, до 4,8 ГГц", "Графика": "Intel Arc 140V", "Память": "16 ГБ LPDDR5X", "Диск": "SSD 1 ТБ", "Экран": "16″ 2K (1920×1200) IPS Touch", "ОС": "Windows 11 Home", "Клавиатура": "английская с русскими буквами; с подсветкой" },
+      plus: ["Топовый процессор Ultra 7 и графика Arc 140V", "Сенсорный трансформер 16″ 2K", "SSD 1 ТБ", "Подсветка клавиатуры", "Лицензия Windows 11 Home"],
+      minus: ["Самый дорогой вариант", "Наличие уточнить в магазине"]
     }
   ];
 
